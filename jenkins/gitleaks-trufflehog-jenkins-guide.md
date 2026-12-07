@@ -95,8 +95,8 @@ Used together, they provide both broad coverage and high-confidence alerting.
 ### Install Gitleaks
 
 ```bash
-# Get latest version
-GITLEAKS_VERSION=$(curl -s https://api.github.com/repos/gitleaks/gitleaks/releases/latest | grep tag_name | cut -d '"' -f4 | tr -d v)
+# Get latest version ---> Link : https://github.com/gitleaks/gitleaks/releases
+GITLEAKS_VERSION=$(curl -fsSL -o /dev/null -w '%{url_effective}' https://github.com/gitleaks/gitleaks/releases/latest | sed 's#.*/v##')
 echo "Installing Gitleaks v${GITLEAKS_VERSION}"
 
 # Download and extract
@@ -113,8 +113,8 @@ gitleaks version
 ### Install TruffleHog
 
 ```bash
-# Get latest version
-TRUFFLEHOG_VERSION=$(curl -s https://api.github.com/repos/trufflesecurity/trufflehog/releases/latest | grep '"tag_name"' | cut -d '"' -f4 | tr -d v)
+# Get latest version ---> Link : https://github.com/trufflesecurity/trufflehog/releases
+TRUFFLEHOG_VERSION=$(curl -fsSL -o /dev/null -w '%{url_effective}' https://github.com/trufflesecurity/trufflehog/releases/latest | sed 's#.*/v##')
 echo "Installing TruffleHog v${TRUFFLEHOG_VERSION}"
 
 # Download and extract
