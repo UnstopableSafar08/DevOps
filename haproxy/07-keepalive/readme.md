@@ -47,7 +47,7 @@ chmod +x /etc/keepalived/chk_haproxy.sh
 
 ### FYI : If You used a nginx as a LB.
 ```bash
-cat << 'EOF' > /etc/keepalived/chk_haproxy.sh
+cat << 'EOF' > /etc/keepalived/chk_nginx.sh
 #!/bin/bash
 systemctl is-active --quiet nginx
 EOF
